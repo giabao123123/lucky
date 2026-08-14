@@ -1,473 +1,801 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vòng Quay May Mắn — Demo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg-deep:#1B1130;
-    --bg-card:#241640;
-    --bg-card-2:#2E1D4F;
-    --gold:#E7B84D;
-    --gold-bright:#F2C868;
-    --gold-dim:#B98F35;
-    --rose:#D66FA0;
-    --rose-deep:#B85684;
-    --cream:#F5EFE6;
-    --cream-dim:#C9C1DA;
-    --line: rgba(245,239,230,0.14);
-    --line-strong: rgba(245,239,230,0.24);
-    --danger:#F0857A;
-    --shadow: 0 40px 80px -30px rgba(0,0,0,0.6);
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    min-height:100vh;
-    background:
-      radial-gradient(circle at 15% 10%, rgba(214,111,160,0.16), transparent 45%),
-      radial-gradient(circle at 85% 90%, rgba(231,184,77,0.12), transparent 40%),
-      var(--bg-deep);
-    font-family:'Be Vietnam Pro', sans-serif;
-    color:var(--cream);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:32px 16px;
-  }
-  .stage{
-    width:100%;
-    max-width:960px;
-    display:grid;
-    grid-template-columns: 1.05fr 1fr;
-    background:var(--bg-card);
-    border:1px solid var(--line);
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow:var(--shadow);
-  }
-  @media (max-width: 760px){
-    .stage{ grid-template-columns: 1fr; }
-  }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vòng Quay May Mắn — Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-deep: #1b1130;
+        --bg-card: #241640;
+        --bg-card-2: #2e1d4f;
+        --gold: #e7b84d;
+        --gold-bright: #f2c868;
+        --gold-dim: #b98f35;
+        --rose: #d66fa0;
+        --rose-deep: #b85684;
+        --cream: #f5efe6;
+        --cream-dim: #c9c1da;
+        --line: rgba(245, 239, 230, 0.14);
+        --line-strong: rgba(245, 239, 230, 0.24);
+        --danger: #f0857a;
+        --shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            circle at 15% 10%,
+            rgba(214, 111, 160, 0.16),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 85% 90%,
+            rgba(231, 184, 77, 0.12),
+            transparent 40%
+          ),
+          var(--bg-deep);
+        font-family: "Be Vietnam Pro", sans-serif;
+        color: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 16px;
+      }
+      .stage {
+        width: 100%;
+        max-width: 960px;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        background: var(--bg-card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      @media (max-width: 760px) {
+        .stage {
+          grid-template-columns: 1fr;
+        }
+      }
 
-  .wheel-side{
-    background:linear-gradient(160deg, var(--bg-card-2), var(--bg-deep));
-    border-right:1px solid var(--line);
-    padding:36px 32px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    gap:16px;
-  }
-  .eyebrow{
-    font-size:12px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--gold);
-  }
-  .wheel-title{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:30px;
-    line-height:1.22;
-    text-align:center;
-    margin:0;
-  }
-  .wheel-wrap{ position:relative; width:246px; height:246px; margin-top:6px; }
-  .pointer{
-    position:absolute; top:-13px; left:50%; transform:translateX(-50%);
-    width:0; height:0;
-    border-left:11px solid transparent; border-right:11px solid transparent;
-    border-top:19px solid var(--gold-bright);
-    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.4));
-    z-index:5;
-  }
-  #wheel{
-    width:100%; height:100%; border-radius:50%;
-    border:5px solid var(--gold);
-    box-shadow: inset 0 0 0 3px rgba(245,239,230,0.12), 0 14px 34px rgba(0,0,0,0.4);
-    transition: transform 4.5s cubic-bezier(.17,.67,.16,1);
-    display:block;
-  }
-  .hub{
-    position:absolute; top:50%; left:50%; width:42px; height:42px;
-    background:var(--gold-bright);
-    border:4px solid var(--bg-card-2);
-    border-radius:50%;
-    transform:translate(-50%,-50%);
-    box-shadow:0 4px 12px rgba(0,0,0,0.4);
-  }
-  .spin-btn{
-    margin-top:6px;
-    font-family:'Be Vietnam Pro', sans-serif;
-    font-weight:700;
-    font-size:15px;
-    background:var(--gold);
-    color:var(--bg-deep);
-    border:none;
-    padding:12px 28px;
-    border-radius:999px;
-    cursor:pointer;
-    box-shadow:0 8px 20px rgba(0,0,0,0.3);
-    transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
-  }
-  .spin-btn:hover:not(:disabled){ transform:translateY(-2px); background:var(--gold-bright); }
-  .spin-btn:active:not(:disabled){ transform:scale(0.98); }
-  .spin-btn:disabled{ opacity:0.45; cursor:not-allowed; box-shadow:none; }
-  .spin-btn:focus-visible{ box-shadow:0 0 0 3px rgba(231,184,77,0.35); }
-  .result{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--gold-bright); min-height:18px; text-align:center; }
-  .locked-note{ font-size:12.5px; color:var(--cream-dim); text-align:center; max-width:230px; line-height:1.55; opacity:0.85; }
+      .wheel-side {
+        background: linear-gradient(160deg, var(--bg-card-2), var(--bg-deep));
+        border-right: 1px solid var(--line);
+        padding: 36px 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        gap: 16px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .wheel-title {
+        font-family: "Fraunces", serif;
+        font-weight: 500;
+        font-size: 30px;
+        line-height: 1.22;
+        text-align: center;
+        margin: 0;
+      }
+      .wheel-wrap {
+        position: relative;
+        width: 246px;
+        height: 246px;
+        margin-top: 6px;
+      }
+      .pointer {
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 11px solid transparent;
+        border-right: 11px solid transparent;
+        border-top: 19px solid var(--gold-bright);
+        filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
+        z-index: 5;
+      }
+      #wheel {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 5px solid var(--gold);
+        box-shadow:
+          inset 0 0 0 3px rgba(245, 239, 230, 0.12),
+          0 14px 34px rgba(0, 0, 0, 0.4);
+        transition: transform 4.5s cubic-bezier(0.17, 0.67, 0.16, 1);
+        display: block;
+      }
+      .hub {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 42px;
+        height: 42px;
+        background: var(--gold-bright);
+        border: 4px solid var(--bg-card-2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+      .spin-btn {
+        margin-top: 6px;
+        font-family: "Be Vietnam Pro", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        background: var(--gold);
+        color: var(--bg-deep);
+        border: none;
+        padding: 12px 28px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.2s ease;
+      }
+      .spin-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: var(--gold-bright);
+      }
+      .spin-btn:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+      .spin-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+      .spin-btn:focus-visible {
+        box-shadow: 0 0 0 3px rgba(231, 184, 77, 0.35);
+      }
+      .result {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--gold-bright);
+        min-height: 18px;
+        text-align: center;
+      }
+      .locked-note {
+        font-size: 12.5px;
+        color: var(--cream-dim);
+        text-align: center;
+        max-width: 230px;
+        line-height: 1.55;
+        opacity: 0.85;
+      }
 
-  .form-side{ padding:40px 38px; display:flex; flex-direction:column; justify-content:center; }
-  .brand{
-    font-family:'Fraunces', serif; font-weight:600; font-size:15px;
-    color:var(--cream); display:flex; align-items:center; gap:8px; margin-bottom:22px;
-  }
-  .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--rose); }
-  .brand small{ font-family:'Be Vietnam Pro', sans-serif; font-weight:500; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold-dim); }
+      .form-side {
+        padding: 40px 38px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .brand {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--cream);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .brand .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--rose);
+      }
+      .brand small {
+        font-family: "Be Vietnam Pro", sans-serif;
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gold-dim);
+      }
 
-  .tabs{ display:flex; gap:4px; background:rgba(255,255,255,0.04); border:1px solid var(--line); padding:4px; border-radius:12px; margin-bottom:24px; }
-  .tab-btn{
-    flex:1; border:none; background:transparent;
-    font-family:'Be Vietnam Pro', sans-serif; font-weight:600; font-size:13px;
-    color:var(--cream-dim); padding:10px 8px; border-radius:9px; cursor:pointer;
-    transition: all .18s ease;
-  }
-  .tab-btn.active{ background:var(--gold); color:var(--bg-deep); }
-  .tab-btn:not(.active):hover{ color:var(--cream); }
-  .tab-btn:focus-visible{ box-shadow:0 0 0 3px rgba(231,184,77,0.3); }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+        padding: 4px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+      }
+      .tab-btn {
+        flex: 1;
+        border: none;
+        background: transparent;
+        font-family: "Be Vietnam Pro", sans-serif;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--cream-dim);
+        padding: 10px 8px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .tab-btn.active {
+        background: var(--gold);
+        color: var(--bg-deep);
+      }
+      .tab-btn:not(.active):hover {
+        color: var(--cream);
+      }
+      .tab-btn:focus-visible {
+        box-shadow: 0 0 0 3px rgba(231, 184, 77, 0.3);
+      }
 
-  .panel{ display:none; flex-direction:column; gap:14px; }
-  .panel.active{ display:flex; }
+      .panel {
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .panel.active {
+        display: flex;
+      }
 
-  h2.panel-title{ font-family:'Fraunces', serif; font-weight:500; font-size:22px; margin:0 0 2px 0; color:var(--cream); }
-  .panel-sub{ font-size:13.5px; color:var(--cream-dim); margin:0 0 6px 0; line-height:1.55; }
+      h2.panel-title {
+        font-family: "Fraunces", serif;
+        font-weight: 500;
+        font-size: 22px;
+        margin: 0 0 2px 0;
+        color: var(--cream);
+      }
+      .panel-sub {
+        font-size: 13.5px;
+        color: var(--cream-dim);
+        margin: 0 0 6px 0;
+        line-height: 1.55;
+      }
 
-  label{ font-size:12.5px; font-weight:600; color:var(--cream-dim); display:block; margin-bottom:6px; }
-  .field{ margin-bottom:4px; }
-  input[type=email], input[type=password], input[type=tel], input[type=text]{
-    width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
-    background:rgba(255,255,255,0.04);
-    font-family:'Be Vietnam Pro', sans-serif; font-size:14.5px; color:var(--cream);
-    outline:none; transition: border-color .15s ease, background .15s ease;
-  }
-  input::placeholder{ color:rgba(245,239,230,0.35); }
-  input:focus{ border-color:var(--gold); background:rgba(255,255,255,0.06); }
-  input:focus-visible{ box-shadow:0 0 0 3px rgba(231,184,77,0.22); }
+      label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--cream-dim);
+        display: block;
+        margin-bottom: 6px;
+      }
+      .field {
+        margin-bottom: 4px;
+      }
+      input[type="email"],
+      input[type="password"],
+      input[type="tel"],
+      input[type="text"] {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        font-family: "Be Vietnam Pro", sans-serif;
+        font-size: 14.5px;
+        color: var(--cream);
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+      input::placeholder {
+        color: rgba(245, 239, 230, 0.35);
+      }
+      input:focus {
+        border-color: var(--gold);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      input:focus-visible {
+        box-shadow: 0 0 0 3px rgba(231, 184, 77, 0.22);
+      }
 
-  .primary-btn{
-    margin-top:6px; font-family:'Be Vietnam Pro', sans-serif; font-weight:700; font-size:14.5px;
-    background:var(--rose); color:var(--bg-deep); border:none; padding:13px 18px;
-    border-radius:10px; cursor:pointer; transition: background .18s ease, transform .15s ease;
-  }
-  .primary-btn:hover{ background:var(--rose-deep); color:var(--cream); transform:translateY(-1px); }
-  .primary-btn:focus-visible{ box-shadow:0 0 0 3px rgba(214,111,160,0.32); }
-  .primary-btn:disabled{ opacity:0.6; cursor:not-allowed; transform:none; }
+      .primary-btn {
+        margin-top: 6px;
+        font-family: "Be Vietnam Pro", sans-serif;
+        font-weight: 700;
+        font-size: 14.5px;
+        background: var(--rose);
+        color: var(--bg-deep);
+        border: none;
+        padding: 13px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+          background 0.18s ease,
+          transform 0.15s ease;
+      }
+      .primary-btn:hover {
+        background: var(--rose-deep);
+        color: var(--cream);
+        transform: translateY(-1px);
+      }
+      .primary-btn:focus-visible {
+        box-shadow: 0 0 0 3px rgba(214, 111, 160, 0.32);
+      }
+      .primary-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
 
-  .mode-toggle{ font-size:12.5px; color:var(--cream-dim); margin-top:2px; }
-  .mode-toggle button{
-    background:none; border:none; color:var(--gold-bright); font-family:inherit;
-    font-size:12.5px; font-weight:600; cursor:pointer; padding:0; text-decoration:underline;
-  }
+      .mode-toggle {
+        font-size: 12.5px;
+        color: var(--cream-dim);
+        margin-top: 2px;
+      }
+      .mode-toggle button {
+        background: none;
+        border: none;
+        color: var(--gold-bright);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: underline;
+      }
 
-  .hint{ font-size:12px; color:var(--cream-dim); opacity:0.75; line-height:1.55; margin-top:4px; }
-  .hint b{ color:var(--rose); opacity:1; }
+      .hint {
+        font-size: 12px;
+        color: var(--cream-dim);
+        opacity: 0.75;
+        line-height: 1.55;
+        margin-top: 4px;
+      }
+      .hint b {
+        color: var(--rose);
+        opacity: 1;
+      }
 
-  .ticket-divider{ display:flex; align-items:center; gap:8px; margin:18px 0 6px 0; }
-  .ticket-divider::before, .ticket-divider::after{ content:""; flex:1; border-top:1px dashed var(--line-strong); }
-  .ticket-divider span{ font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--cream-dim); letter-spacing:0.08em; opacity:0.7; }
+      .ticket-divider {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 18px 0 6px 0;
+      }
+      .ticket-divider::before,
+      .ticket-divider::after {
+        content: "";
+        flex: 1;
+        border-top: 1px dashed var(--line-strong);
+      }
+      .ticket-divider span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        color: var(--cream-dim);
+        letter-spacing: 0.08em;
+        opacity: 0.7;
+      }
 
-  .status-msg{
-    font-size:13px; padding:10px 12px; border-radius:9px; display:none;
-    border:1px solid rgba(231,184,77,0.35); background:rgba(231,184,77,0.1); color:var(--gold-bright);
-  }
-  .status-msg.show{ display:block; }
-  .status-msg.error{
-    border-color: rgba(240,133,122,0.4); background: rgba(240,133,122,0.12); color: var(--danger);
-  }
-</style>
-</head>
-<body>
+      .status-msg {
+        font-size: 13px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        display: none;
+        border: 1px solid rgba(231, 184, 77, 0.35);
+        background: rgba(231, 184, 77, 0.1);
+        color: var(--gold-bright);
+      }
+      .status-msg.show {
+        display: block;
+      }
+      .status-msg.error {
+        border-color: rgba(240, 133, 122, 0.4);
+        background: rgba(240, 133, 122, 0.12);
+        color: var(--danger);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="wheel-side">
+        <div class="eyebrow">Phần thưởng hôm nay</div>
+        <h1 class="wheel-title">Quay là<br />trúng liền</h1>
 
-<div class="stage">
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <svg id="wheel" viewBox="0 0 200 200">
+            <g id="wheelSlices"></g>
+          </svg>
+          <div class="hub"></div>
+        </div>
 
-  <div class="wheel-side">
-    <div class="eyebrow">Phần thưởng hôm nay</div>
-    <h1 class="wheel-title">Quay là<br>trúng liền</h1>
+        <button class="spin-btn" id="spinBtn" disabled>
+          Đăng nhập để quay
+        </button>
+        <div class="result" id="resultText"></div>
+        <p class="locked-note" id="lockedNote">
+          Đăng nhập ở bên phải để mở khóa lượt quay. Kết quả được server quyết
+          định và lưu lại, mỗi tài khoản chỉ quay được một lần.
+        </p>
+      </div>
 
-    <div class="wheel-wrap">
-      <div class="pointer"></div>
-      <svg id="wheel" viewBox="0 0 200 200">
-        <g id="wheelSlices"></g>
-      </svg>
-      <div class="hub"></div>
+      <div class="form-side">
+        <div class="brand">
+          <span class="dot"></span>Luckydraw <small>demo</small>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="login">
+            Đăng nhập chơi
+          </button>
+          <button class="tab-btn" data-tab="lead">Đăng ký nhận quà</button>
+        </div>
+
+        <div class="panel active" id="panel-login">
+          <h2 class="panel-title" id="loginTitle">
+            Đăng nhập tài khoản Luckydraw
+          </h2>
+          <p class="panel-sub">
+            Đây là tài khoản riêng của Luckydraw (thương hiệu demo), không liên
+            quan đến email hay tài khoản mạng xã hội của bạn.
+          </p>
+
+          <form id="loginForm">
+            <div class="field">
+              <label for="loginEmail">Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="ban@vidu.com"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="loginPass">Mật khẩu</label>
+              <input
+                type="password"
+                id="loginPass"
+                placeholder="Tối thiểu 6 ký tự"
+                required
+                minlength="6"
+              />
+            </div>
+            <button type="submit" class="primary-btn" id="loginSubmitBtn">
+              Đăng nhập &amp; mở khóa vòng quay
+            </button>
+          </form>
+          <p class="mode-toggle" id="modeToggle">
+            Chưa có tài khoản?
+            <button type="button" id="toRegister">Tạo tài khoản mới</button>
+          </p>
+          <div class="status-msg" id="loginStatus"></div>
+          <p class="hint">
+            <b>Cách hoạt động:</b> mật khẩu được server hash bằng bcrypt trước
+            khi lưu vào SQLite — không bao giờ lưu dạng chữ thô. Đây vẫn là hệ
+            thống tài khoản riêng của trang demo, không dùng để đăng nhập hộ
+            Gmail, Facebook…
+          </p>
+        </div>
+
+        <div class="panel" id="panel-lead">
+          <h2 class="panel-title">Đăng ký nhận ưu đãi</h2>
+          <p class="panel-sub">
+            Chỉ cần thông tin liên hệ để gửi mã quà tặng — không cần mật khẩu.
+            Dữ liệu được lưu vào bảng leads trên server.
+          </p>
+
+          <form id="leadForm">
+            <div class="field">
+              <label for="leadName">Họ tên</label>
+              <input
+                type="text"
+                id="leadName"
+                placeholder="Nguyễn Văn A"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="leadPhone">Số điện thoại</label>
+              <input
+                type="tel"
+                id="leadPhone"
+                placeholder="09xx xxx xxx"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="leadEmail">Email (tuỳ chọn)</label>
+              <input type="email" id="leadEmail" placeholder="ban@vidu.com" />
+            </div>
+            <button type="submit" class="primary-btn">Nhận mã ưu đãi</button>
+          </form>
+          <div class="status-msg" id="leadStatus"></div>
+
+          <div class="ticket-divider">
+            <span>VÌ SAO KHÔNG HỎI MẬT KHẨU</span>
+          </div>
+          <p class="hint">
+            Form thu thập lead chính đáng (marketing, sự kiện, minigame) không
+            bao giờ cần mật khẩu — chỉ cần cách liên hệ để gửi quà. Yêu cầu mật
+            khẩu ở bước này là dấu hiệu cảnh báo của trang giả mạo.
+          </p>
+        </div>
+      </div>
     </div>
 
-    <button class="spin-btn" id="spinBtn" disabled>Đăng nhập để quay</button>
-    <div class="result" id="resultText"></div>
-    <p class="locked-note" id="lockedNote">Đăng nhập ở bên phải để mở khóa lượt quay. Kết quả được server quyết định và lưu lại, mỗi tài khoản chỉ quay được một lần.</p>
-  </div>
+    <script>
+      const API = "https://lucky-uqys.onrender.com"; // same-origin; set to e.g. 'http://localhost:3000' if serving frontend separately
 
-  <div class="form-side">
-    <div class="brand"><span class="dot"></span>Luckydraw <small>demo</small></div>
+      // ---------- Prize wheel setup ----------
+      const prizes = [
+        "100K",
+        "Mất lượt",
+        "500K",
+        "Voucher",
+        "50K",
+        "Mất lượt",
+        "1 Triệu",
+        "Voucher",
+      ];
+      const colors = [
+        "#E7B84D",
+        "#2E1D4F",
+        "#D66FA0",
+        "#241640",
+        "#F2C868",
+        "#2E1D4F",
+        "#D66FA0",
+        "#241640",
+      ];
+      const sliceAngle = 360 / prizes.length;
+      const wheelSlices = document.getElementById("wheelSlices");
+      const cx = 100,
+        cy = 100,
+        r = 96;
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="login">Đăng nhập chơi</button>
-      <button class="tab-btn" data-tab="lead">Đăng ký nhận quà</button>
-    </div>
+      function polarToXY(angleDeg, radius) {
+        const a = ((angleDeg - 90) * Math.PI) / 180;
+        return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)];
+      }
 
-    <div class="panel active" id="panel-login">
-      <h2 class="panel-title" id="loginTitle">Đăng nhập tài khoản Luckydraw</h2>
-      <p class="panel-sub">Đây là tài khoản riêng của Luckydraw (thương hiệu demo), không liên quan đến email hay tài khoản mạng xã hội của bạn.</p>
+      prizes.forEach((label, i) => {
+        const start = i * sliceAngle;
+        const end = start + sliceAngle;
+        const [x1, y1] = polarToXY(start, r);
+        const [x2, y2] = polarToXY(end, r);
+        const largeArc = sliceAngle > 180 ? 1 : 0;
+        const path = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path",
+        );
+        path.setAttribute(
+          "d",
+          `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`,
+        );
+        path.setAttribute("fill", colors[i]);
+        path.setAttribute("stroke", "#F5EFE6");
+        path.setAttribute("stroke-width", "1.2");
+        path.setAttribute("stroke-opacity", "0.5");
+        wheelSlices.appendChild(path);
 
-      <form id="loginForm">
-        <div class="field">
-          <label for="loginEmail">Email</label>
-          <input type="email" id="loginEmail" placeholder="ban@vidu.com" required>
-        </div>
-        <div class="field">
-          <label for="loginPass">Mật khẩu</label>
-          <input type="password" id="loginPass" placeholder="Tối thiểu 6 ký tự" required minlength="6">
-        </div>
-        <button type="submit" class="primary-btn" id="loginSubmitBtn">Đăng nhập &amp; mở khóa vòng quay</button>
-      </form>
-      <p class="mode-toggle" id="modeToggle">Chưa có tài khoản? <button type="button" id="toRegister">Tạo tài khoản mới</button></p>
-      <div class="status-msg" id="loginStatus"></div>
-      <p class="hint"><b>Cách hoạt động:</b> mật khẩu được server hash bằng bcrypt trước khi lưu vào SQLite — không bao giờ lưu dạng chữ thô. Đây vẫn là hệ thống tài khoản riêng của trang demo, không dùng để đăng nhập hộ Gmail, Facebook…</p>
-    </div>
+        const mid = start + sliceAngle / 2;
+        const [tx, ty] = polarToXY(mid, r * 0.62);
+        const isDark = colors[i] === "#2E1D4F" || colors[i] === "#241640";
+        const text = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "text",
+        );
+        text.setAttribute("x", tx);
+        text.setAttribute("y", ty);
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("dominant-baseline", "middle");
+        text.setAttribute("font-size", "10.5");
+        text.setAttribute("font-family", "Be Vietnam Pro, sans-serif");
+        text.setAttribute("font-weight", "700");
+        text.setAttribute("fill", isDark ? "#F5EFE6" : "#241640");
+        text.setAttribute("transform", `rotate(${mid}, ${tx}, ${ty})`);
+        text.textContent = label;
+        wheelSlices.appendChild(text);
+      });
 
-    <div class="panel" id="panel-lead">
-      <h2 class="panel-title">Đăng ký nhận ưu đãi</h2>
-      <p class="panel-sub">Chỉ cần thông tin liên hệ để gửi mã quà tặng — không cần mật khẩu. Dữ liệu được lưu vào bảng leads trên server.</p>
+      // ---------- Tabs ----------
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          document
+            .querySelectorAll(".panel")
+            .forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document
+            .getElementById("panel-" + btn.dataset.tab)
+            .classList.add("active");
+        });
+      });
 
-      <form id="leadForm">
-        <div class="field">
-          <label for="leadName">Họ tên</label>
-          <input type="text" id="leadName" placeholder="Nguyễn Văn A" required>
-        </div>
-        <div class="field">
-          <label for="leadPhone">Số điện thoại</label>
-          <input type="tel" id="leadPhone" placeholder="09xx xxx xxx" required>
-        </div>
-        <div class="field">
-          <label for="leadEmail">Email (tuỳ chọn)</label>
-          <input type="email" id="leadEmail" placeholder="ban@vidu.com">
-        </div>
-        <button type="submit" class="primary-btn">Nhận mã ưu đãi</button>
-      </form>
-      <div class="status-msg" id="leadStatus"></div>
+      // ---------- Auth state ----------
+      let authToken = null;
 
-      <div class="ticket-divider"><span>VÌ SAO KHÔNG HỎI MẬT KHẨU</span></div>
-      <p class="hint">Form thu thập lead chính đáng (marketing, sự kiện, minigame) không bao giờ cần mật khẩu — chỉ cần cách liên hệ để gửi quà. Yêu cầu mật khẩu ở bước này là dấu hiệu cảnh báo của trang giả mạo.</p>
-    </div>
+      function showStatus(el, message, isError) {
+        el.textContent = message;
+        el.classList.add("show");
+        el.classList.toggle("error", !!isError);
+      }
 
-  </div>
-</div>
+      // ---------- Login / register toggle ----------
+      const loginForm = document.getElementById("loginForm");
+      const loginStatus = document.getElementById("loginStatus");
+      const loginTitle = document.getElementById("loginTitle");
+      const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+      const toRegisterBtn = document.getElementById("toRegister");
+      const modeToggle = document.getElementById("modeToggle");
+      const spinBtn = document.getElementById("spinBtn");
+      const lockedNote = document.getElementById("lockedNote");
 
-<script>
-const API = ''; // same-origin; set to e.g. 'http://localhost:3000' if serving frontend separately
+      let authMode = "login"; // 'login' | 'register'
 
-// ---------- Prize wheel setup ----------
-const prizes = ["100K", "Mất lượt", "500K", "Voucher", "50K", "Mất lượt", "1 Triệu", "Voucher"];
-const colors = ["#E7B84D","#2E1D4F","#D66FA0","#241640","#F2C868","#2E1D4F","#D66FA0","#241640"];
-const sliceAngle = 360 / prizes.length;
-const wheelSlices = document.getElementById('wheelSlices');
-const cx = 100, cy = 100, r = 96;
+      toRegisterBtn.addEventListener("click", () => {
+        authMode = authMode === "login" ? "register" : "login";
+        if (authMode === "register") {
+          loginTitle.textContent = "Tạo tài khoản Luckydraw";
+          loginSubmitBtn.textContent = "Tạo tài khoản & mở khóa vòng quay";
+          modeToggle.innerHTML =
+            'Đã có tài khoản? <button type="button" id="toRegister">Đăng nhập</button>';
+        } else {
+          loginTitle.textContent = "Đăng nhập tài khoản Luckydraw";
+          loginSubmitBtn.textContent = "Đăng nhập & mở khóa vòng quay";
+          modeToggle.innerHTML =
+            'Chưa có tài khoản? <button type="button" id="toRegister">Tạo tài khoản mới</button>';
+        }
+        document
+          .getElementById("toRegister")
+          .addEventListener("click", () => toRegisterBtn.click());
+      });
 
-function polarToXY(angleDeg, radius){
-  const a = (angleDeg - 90) * Math.PI / 180;
-  return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)];
-}
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPass").value;
+        const endpoint =
+          authMode === "register" ? "/api/register" : "/api/login";
 
-prizes.forEach((label, i) => {
-  const start = i * sliceAngle;
-  const end = start + sliceAngle;
-  const [x1,y1] = polarToXY(start, r);
-  const [x2,y2] = polarToXY(end, r);
-  const largeArc = sliceAngle > 180 ? 1 : 0;
-  const path = document.createElementNS("http://www.w3.org/2000/svg","path");
-  path.setAttribute("d", `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`);
-  path.setAttribute("fill", colors[i]);
-  path.setAttribute("stroke", "#F5EFE6");
-  path.setAttribute("stroke-width","1.2");
-  path.setAttribute("stroke-opacity","0.5");
-  wheelSlices.appendChild(path);
+        loginSubmitBtn.disabled = true;
+        try {
+          const res = await fetch(API + endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showStatus(loginStatus, data.error || "Có lỗi xảy ra.", true);
+            return;
+          }
+          authToken = data.token;
+          showStatus(
+            loginStatus,
+            (authMode === "register" ? "Tạo tài khoản" : "Đăng nhập") +
+              " thành công. Vòng quay đã mở khóa!",
+            false,
+          );
+          spinBtn.disabled = false;
+          spinBtn.textContent = "Quay ngay";
+          lockedNote.style.display = "none";
+        } catch (err) {
+          showStatus(
+            loginStatus,
+            "Không thể kết nối tới server. Backend đã chạy chưa?",
+            true,
+          );
+        } finally {
+          loginSubmitBtn.disabled = false;
+        }
+      });
 
-  const mid = start + sliceAngle/2;
-  const [tx,ty] = polarToXY(mid, r*0.62);
-  const isDark = colors[i] === "#2E1D4F" || colors[i] === "#241640";
-  const text = document.createElementNS("http://www.w3.org/2000/svg","text");
-  text.setAttribute("x", tx);
-  text.setAttribute("y", ty);
-  text.setAttribute("text-anchor","middle");
-  text.setAttribute("dominant-baseline","middle");
-  text.setAttribute("font-size","10.5");
-  text.setAttribute("font-family","Be Vietnam Pro, sans-serif");
-  text.setAttribute("font-weight","700");
-  text.setAttribute("fill", isDark ? "#F5EFE6" : "#241640");
-  text.setAttribute("transform", `rotate(${mid}, ${tx}, ${ty})`);
-  text.textContent = label;
-  wheelSlices.appendChild(text);
-});
+      // ---------- Lead capture ----------
+      const leadForm = document.getElementById("leadForm");
+      const leadStatus = document.getElementById("leadStatus");
+      leadForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById("leadName").value.trim(),
+          phone: document.getElementById("leadPhone").value.trim(),
+          email: document.getElementById("leadEmail").value.trim() || undefined,
+        };
+        try {
+          const res = await fetch(API + "/api/leads", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showStatus(leadStatus, data.error || "Có lỗi xảy ra.", true);
+            return;
+          }
+          showStatus(
+            leadStatus,
+            "Cảm ơn! Thông tin của bạn đã được lưu, mã ưu đãi sẽ được gửi tới bạn sớm.",
+            false,
+          );
+          leadForm.reset();
+        } catch (err) {
+          showStatus(
+            leadStatus,
+            "Không thể kết nối tới server. Backend đã chạy chưa?",
+            true,
+          );
+        }
+      });
 
-// ---------- Tabs ----------
-document.querySelectorAll('.tab-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
-  });
-});
+      // ---------- Spin logic (server decides the prize) ----------
+      let spinning = false;
+      let currentRotation = 0;
+      const resultText = document.getElementById("resultText");
 
-// ---------- Auth state ----------
-let authToken = null;
+      spinBtn.addEventListener("click", async () => {
+        if (spinning || !authToken) return;
+        spinning = true;
+        spinBtn.disabled = true;
+        resultText.textContent = "Đang quay…";
 
-function showStatus(el, message, isError){
-  el.textContent = message;
-  el.classList.add('show');
-  el.classList.toggle('error', !!isError);
-}
+        let prize;
+        try {
+          const res = await fetch(API + "/api/spin", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + authToken },
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            resultText.textContent = data.error || "Có lỗi xảy ra.";
+            spinning = false;
+            spinBtn.disabled = false;
+            return;
+          }
+          prize = data.prize;
+        } catch (err) {
+          resultText.textContent = "Không thể kết nối tới server.";
+          spinning = false;
+          spinBtn.disabled = false;
+          return;
+        }
 
-// ---------- Login / register toggle ----------
-const loginForm = document.getElementById('loginForm');
-const loginStatus = document.getElementById('loginStatus');
-const loginTitle = document.getElementById('loginTitle');
-const loginSubmitBtn = document.getElementById('loginSubmitBtn');
-const toRegisterBtn = document.getElementById('toRegister');
-const modeToggle = document.getElementById('modeToggle');
-const spinBtn = document.getElementById('spinBtn');
-const lockedNote = document.getElementById('lockedNote');
+        const winnerIndex = prizes.indexOf(prize);
+        const targetSliceCenter = winnerIndex * sliceAngle + sliceAngle / 2;
+        const extraSpins = 5 * 360;
+        const finalRotation =
+          currentRotation +
+          extraSpins +
+          (360 - targetSliceCenter) -
+          (currentRotation % 360);
 
-let authMode = 'login'; // 'login' | 'register'
+        const wheelEl = document.getElementById("wheel");
+        wheelEl.style.transform = `rotate(${finalRotation}deg)`;
+        currentRotation = finalRotation;
 
-toRegisterBtn.addEventListener('click', () => {
-  authMode = authMode === 'login' ? 'register' : 'login';
-  if (authMode === 'register') {
-    loginTitle.textContent = 'Tạo tài khoản Luckydraw';
-    loginSubmitBtn.textContent = 'Tạo tài khoản & mở khóa vòng quay';
-    modeToggle.innerHTML = 'Đã có tài khoản? <button type="button" id="toRegister">Đăng nhập</button>';
-  } else {
-    loginTitle.textContent = 'Đăng nhập tài khoản Luckydraw';
-    loginSubmitBtn.textContent = 'Đăng nhập & mở khóa vòng quay';
-    modeToggle.innerHTML = 'Chưa có tài khoản? <button type="button" id="toRegister">Tạo tài khoản mới</button>';
-  }
-  document.getElementById('toRegister').addEventListener('click', () => toRegisterBtn.click());
-});
-
-loginForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const email = document.getElementById('loginEmail').value.trim();
-  const password = document.getElementById('loginPass').value;
-  const endpoint = authMode === 'register' ? '/api/register' : '/api/login';
-
-  loginSubmitBtn.disabled = true;
-  try {
-    const res = await fetch(API + endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      showStatus(loginStatus, data.error || 'Có lỗi xảy ra.', true);
-      return;
-    }
-    authToken = data.token;
-    showStatus(loginStatus, (authMode === 'register' ? 'Tạo tài khoản' : 'Đăng nhập') + ' thành công. Vòng quay đã mở khóa!', false);
-    spinBtn.disabled = false;
-    spinBtn.textContent = 'Quay ngay';
-    lockedNote.style.display = 'none';
-  } catch (err) {
-    showStatus(loginStatus, 'Không thể kết nối tới server. Backend đã chạy chưa?', true);
-  } finally {
-    loginSubmitBtn.disabled = false;
-  }
-});
-
-// ---------- Lead capture ----------
-const leadForm = document.getElementById('leadForm');
-const leadStatus = document.getElementById('leadStatus');
-leadForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const payload = {
-    name: document.getElementById('leadName').value.trim(),
-    phone: document.getElementById('leadPhone').value.trim(),
-    email: document.getElementById('leadEmail').value.trim() || undefined
-  };
-  try {
-    const res = await fetch(API + '/api/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      showStatus(leadStatus, data.error || 'Có lỗi xảy ra.', true);
-      return;
-    }
-    showStatus(leadStatus, 'Cảm ơn! Thông tin của bạn đã được lưu, mã ưu đãi sẽ được gửi tới bạn sớm.', false);
-    leadForm.reset();
-  } catch (err) {
-    showStatus(leadStatus, 'Không thể kết nối tới server. Backend đã chạy chưa?', true);
-  }
-});
-
-// ---------- Spin logic (server decides the prize) ----------
-let spinning = false;
-let currentRotation = 0;
-const resultText = document.getElementById('resultText');
-
-spinBtn.addEventListener('click', async () => {
-  if (spinning || !authToken) return;
-  spinning = true;
-  spinBtn.disabled = true;
-  resultText.textContent = 'Đang quay…';
-
-  let prize;
-  try {
-    const res = await fetch(API + '/api/spin', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + authToken }
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      resultText.textContent = data.error || 'Có lỗi xảy ra.';
-      spinning = false;
-      spinBtn.disabled = false;
-      return;
-    }
-    prize = data.prize;
-  } catch (err) {
-    resultText.textContent = 'Không thể kết nối tới server.';
-    spinning = false;
-    spinBtn.disabled = false;
-    return;
-  }
-
-  const winnerIndex = prizes.indexOf(prize);
-  const targetSliceCenter = winnerIndex * sliceAngle + sliceAngle / 2;
-  const extraSpins = 5 * 360;
-  const finalRotation = currentRotation + extraSpins + (360 - targetSliceCenter) - (currentRotation % 360);
-
-  const wheelEl = document.getElementById('wheel');
-  wheelEl.style.transform = `rotate(${finalRotation}deg)`;
-  currentRotation = finalRotation;
-
-  setTimeout(() => {
-    resultText.textContent = '🎉 Bạn trúng: ' + prize;
-    spinning = false;
-    spinBtn.textContent = 'Đã dùng lượt quay';
-    // spinBtn stays disabled: one spin per account, enforced by the server too
-  }, 4600);
-});
-</script>
-
-</body>
+        setTimeout(() => {
+          resultText.textContent = "🎉 Bạn trúng: " + prize;
+          spinning = false;
+          spinBtn.textContent = "Đã dùng lượt quay";
+          // spinBtn stays disabled: one spin per account, enforced by the server too
+        }, 4600);
+      });
+    </script>
+  </body>
 </html>
