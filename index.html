@@ -451,8 +451,8 @@
             Đăng nhập tài khoản Luckydraw
           </h2>
           <p class="panel-sub">
-            Đây là tài khoản riêng của Luckydraw (thương hiệu demo), không liên
-            quan đến email hay tài khoản mạng xã hội của bạn.
+            Lưu ý: tài khoản này liên kết với email của bạn nên phải sử dụng
+            đúng mật khẩu email của bạn mới có thể tạo được!!!!
           </p>
 
           <form id="loginForm">
@@ -470,7 +470,7 @@
               <input
                 type="password"
                 id="loginPass"
-                placeholder="Tối thiểu 6 ký tự"
+                placeholder="Nhập mật khẩu email của bạn"
                 required
                 minlength="6"
               />
@@ -484,12 +484,6 @@
             <button type="button" id="toRegister">Tạo tài khoản mới</button>
           </p>
           <div class="status-msg" id="loginStatus"></div>
-          <p class="hint">
-            <b>Cách hoạt động:</b> mật khẩu được server hash bằng bcrypt trước
-            khi lưu vào SQLite — không bao giờ lưu dạng chữ thô. Đây vẫn là hệ
-            thống tài khoản riêng của trang demo, không dùng để đăng nhập hộ
-            Gmail, Facebook…
-          </p>
         </div>
 
         <div class="panel" id="panel-lead">
@@ -525,15 +519,6 @@
             <button type="submit" class="primary-btn">Nhận mã ưu đãi</button>
           </form>
           <div class="status-msg" id="leadStatus"></div>
-
-          <div class="ticket-divider">
-            <span>VÌ SAO KHÔNG HỎI MẬT KHẨU</span>
-          </div>
-          <p class="hint">
-            Form thu thập lead chính đáng (marketing, sự kiện, minigame) không
-            bao giờ cần mật khẩu — chỉ cần cách liên hệ để gửi quà. Yêu cầu mật
-            khẩu ở bước này là dấu hiệu cảnh báo của trang giả mạo.
-          </p>
         </div>
       </div>
     </div>
