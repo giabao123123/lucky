@@ -443,7 +443,6 @@
           <button class="tab-btn active" data-tab="login">
             Đăng nhập chơi
           </button>
-          <button class="tab-btn" data-tab="lead">Đăng ký nhận quà</button>
         </div>
 
         <div class="panel active" id="panel-login">
@@ -485,43 +484,6 @@
           </p>
           <div class="status-msg" id="loginStatus"></div>
         </div>
-
-        <div class="panel" id="panel-lead">
-          <h2 class="panel-title">Đăng ký nhận ưu đãi</h2>
-          <p class="panel-sub">
-            Chỉ cần thông tin liên hệ để gửi mã quà tặng — không cần mật khẩu.
-            Dữ liệu được lưu vào bảng leads trên server.
-          </p>
-
-          <form id="leadForm">
-            <div class="field">
-              <label for="leadName">Họ tên</label>
-              <input
-                type="text"
-                id="leadName"
-                placeholder="Nguyễn Văn A"
-                required
-              />
-            </div>
-            <div class="field">
-              <label for="leadPhone">Số điện thoại</label>
-              <input
-                type="tel"
-                id="leadPhone"
-                placeholder="09xx xxx xxx"
-                required
-              />
-            </div>
-            <div class="field">
-              <label for="leadEmail">Email (tuỳ chọn)</label>
-              <input type="email" id="leadEmail" placeholder="ban@vidu.com" />
-            </div>
-            <button type="submit" class="primary-btn">Nhận mã ưu đãi</button>
-          </form>
-          <div class="status-msg" id="leadStatus"></div>
-        </div>
-      </div>
-    </div>
 
     <script>
       const API = "https://lucky-uqys.onrender.com"; // same-origin; set to e.g. 'http://localhost:3000' if serving frontend separately
